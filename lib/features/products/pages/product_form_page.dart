@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/extensions/context_extensions.dart';
 import '../cubit/products_cubit.dart';
 
 /// Page for creating or editing a product
@@ -49,15 +50,12 @@ class _ProductFormPageState extends State<ProductFormPage> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: Use context.l10n when localization is configured
-    // final l10n = context.l10n;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          _isEditing
-              ? 'Editar Producto' // TODO: l10n.editProduct
-              : 'Nuevo Producto', // TODO: l10n.newProduct
+          _isEditing ? l10n.editProduct : l10n.newProduct,
         ),
       ),
       body: Form(
@@ -67,13 +65,13 @@ class _ProductFormPageState extends State<ProductFormPage> {
           children: [
             TextFormField(
               controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Nombre', // TODO: l10n.name
-                hintText: 'Ingrese el nombre del producto', // TODO: l10n.nameHint
+              decoration: InputDecoration(
+                labelText: l10n.name,
+                hintText: l10n.nameHint,
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'El nombre es requerido'; // TODO: l10n.nameRequired
+                  return l10n.nameRequired;
                 }
                 return null;
               },
@@ -81,14 +79,14 @@ class _ProductFormPageState extends State<ProductFormPage> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _descriptionController,
-              decoration: const InputDecoration(
-                labelText: 'Descripción', // TODO: l10n.description
-                hintText: 'Ingrese la descripción', // TODO: l10n.descriptionHint
+              decoration: InputDecoration(
+                labelText: l10n.description,
+                hintText: l10n.descriptionHint,
               ),
               maxLines: 3,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'La descripción es requerida'; // TODO: l10n.descriptionRequired
+                  return l10n.descriptionRequired;
                 }
                 return null;
               },
@@ -96,19 +94,19 @@ class _ProductFormPageState extends State<ProductFormPage> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _priceController,
-              decoration: const InputDecoration(
-                labelText: 'Precio', // TODO: l10n.price
+              decoration: InputDecoration(
+                labelText: l10n.price,
                 hintText: '0.00',
                 prefixText: '\$ ',
               ),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'El precio es requerido'; // TODO: l10n.priceRequired
+                  return l10n.priceRequired;
                 }
                 final price = double.tryParse(value);
                 if (price == null || price < 0) {
-                  return 'Ingrese un precio válido'; // TODO: l10n.priceInvalid
+                  return l10n.priceInvalid;
                 }
                 return null;
               },
@@ -116,18 +114,18 @@ class _ProductFormPageState extends State<ProductFormPage> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _stockController,
-              decoration: const InputDecoration(
-                labelText: 'Stock', // TODO: l10n.stock
+              decoration: InputDecoration(
+                labelText: l10n.stock,
                 hintText: '0',
               ),
               keyboardType: TextInputType.number,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'El stock es requerido'; // TODO: l10n.stockRequired
+                  return l10n.stockRequired;
                 }
                 final stock = int.tryParse(value);
                 if (stock == null || stock < 0) {
-                  return 'Ingrese un stock válido'; // TODO: l10n.stockInvalid
+                  return l10n.stockInvalid;
                 }
                 return null;
               },
@@ -138,9 +136,7 @@ class _ProductFormPageState extends State<ProductFormPage> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  _isEditing
-                      ? 'Actualizar' // TODO: l10n.update
-                      : 'Crear', // TODO: l10n.create
+                  _isEditing ? l10n.update : l10n.create,
                   style: const TextStyle(fontSize: 16),
                 ),
               ),

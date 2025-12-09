@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/extensions/context_extensions.dart';
 import '../cubit/products_cubit.dart';
 import '../cubit/products_state.dart';
 import 'product_form_page.dart';
@@ -22,15 +23,16 @@ class _ProductsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: Use context.l10n when localization is configured
-    // final l10n = context.l10n;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Productos'), // TODO: l10n.products
+        title: Text(l10n.products),
       ),
       body: BlocConsumer<ProductsCubit, ProductsState>(
         listener: (context, state) {
+          final l10n = context.l10n;
+          
           if (state is ProductsError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -40,22 +42,22 @@ class _ProductsView extends StatelessWidget {
             );
           } else if (state is ProductCreated) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Producto creado'), // TODO: l10n.productCreated
+              SnackBar(
+                content: Text(l10n.productCreated),
                 backgroundColor: Colors.green,
               ),
             );
           } else if (state is ProductUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Producto actualizado'), // TODO: l10n.productUpdated
+              SnackBar(
+                content: Text(l10n.productUpdated),
                 backgroundColor: Colors.green,
               ),
             );
           } else if (state is ProductDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Producto eliminado'), // TODO: l10n.productDeleted
+              SnackBar(
+                content: Text(l10n.productDeleted),
                 backgroundColor: Colors.green,
               ),
             );
@@ -73,6 +75,7 @@ class _ProductsView extends StatelessWidget {
             final products = state.products['products'] as List?;
 
             if (products == null || products.isEmpty) {
+              final l10n = context.l10n;
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -84,7 +87,7 @@ class _ProductsView extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'No hay productos', // TODO: l10n.noProducts
+                      l10n.noProducts,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             color: Colors.grey[600],
                           ),
@@ -119,7 +122,7 @@ class _ProductsView extends StatelessWidget {
           );
         },
         icon: const Icon(Icons.add),
-        label: const Text('Nuevo Producto'), // TODO: l10n.newProduct
+        label: Text(context.l10n.newProduct),
       ),
     );
   }
@@ -167,9 +170,14 @@ class _ProductCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                Text(
-                  'Stock: ${product['stock']}', // TODO: l10n.stock
-                  style: theme.textTheme.bodySmall,
+                Builder(
+                  builder: (context) {
+                    final l10n = context.l10n;
+                    return Text(
+                      '${l10n.stock}: ${product['stock']}',
+                      style: theme.textTheme.bodySmall,
+                    );
+                  },
                 ),
               ],
             ),
@@ -177,6 +185,7 @@ class _ProductCard extends StatelessWidget {
         ),
         trailing: PopupMenuButton<String>(
           onSelected: (value) async {
+            final l10n = context.l10n;
             if (value == 'edit') {
               await Navigator.of(context).push<void>(
                 MaterialPageRoute(
@@ -189,19 +198,17 @@ class _ProductCard extends StatelessWidget {
             } else if (value == 'delete') {
               final confirmed = await showDialog<bool>(
                 context: context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Confirmar'), // TODO: l10n.confirm
-                  content: const Text(
-                    '¿Está seguro de eliminar este producto?', // TODO: l10n.confirmDelete
-                  ),
+                builder: (dialogContext) => AlertDialog(
+                  title: Text(l10n.confirm),
+                  content: Text(l10n.confirmDelete),
                   actions: [
                     TextButton(
-                      onPressed: () => Navigator.pop(context, false),
-                      child: const Text('Cancelar'), // TODO: l10n.cancel
+                      onPressed: () => Navigator.pop(dialogContext, false),
+                      child: Text(l10n.cancel),
                     ),
                     TextButton(
-                      onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Eliminar'), // TODO: l10n.delete
+                      onPressed: () => Navigator.pop(dialogContext, true),
+                      child: Text(l10n.delete),
                     ),
                   ],
                 ),
@@ -214,28 +221,31 @@ class _ProductCard extends StatelessWidget {
               }
             }
           },
-          itemBuilder: (context) => [
-            const PopupMenuItem(
-              value: 'edit',
-              child: Row(
-                children: [
-                  Icon(Icons.edit),
-                  SizedBox(width: 8),
-                  Text('Editar'), // TODO: l10n.edit
-                ],
+          itemBuilder: (context) {
+            final l10n = context.l10n;
+            return [
+              PopupMenuItem(
+                value: 'edit',
+                child: Row(
+                  children: [
+                    const Icon(Icons.edit),
+                    const SizedBox(width: 8),
+                    Text(l10n.edit),
+                  ],
+                ),
               ),
-            ),
-            const PopupMenuItem(
-              value: 'delete',
-              child: Row(
-                children: [
-                  Icon(Icons.delete),
-                  SizedBox(width: 8),
-                  Text('Eliminar'), // TODO: l10n.delete
-                ],
+              PopupMenuItem(
+                value: 'delete',
+                child: Row(
+                  children: [
+                    const Icon(Icons.delete),
+                    const SizedBox(width: 8),
+                    Text(l10n.delete),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ];
+          },
         ),
       ),
     );
