@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../extensions/context_extensions.dart';
 import '../../features/products/pages/products_page.dart';
 import '../../features/products/pages/product_form_page.dart';
 
@@ -25,9 +26,9 @@ class AppRouter {
 
       default:
         return MaterialPageRoute(
-          builder: (_) => const Scaffold(
+          builder: (context) => Scaffold(
             body: Center(
-              child: Text('Route not found'),
+              child: Text(context.l10n.error),
             ),
           ),
         );
@@ -40,10 +41,10 @@ class AppRouter {
   }
 
   /// Navigate to product form page
-  static void toProductForm(BuildContext context, {String? productId}) {
+  static void toProductForm(BuildContext context, {Map<String, dynamic>? product}) {
     Navigator.of(context).pushNamed(
       productForm,
-      arguments: {'productId': productId},
+      arguments: {'product': product},
     );
   }
 }
