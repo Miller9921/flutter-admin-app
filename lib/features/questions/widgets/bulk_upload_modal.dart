@@ -86,10 +86,10 @@ class _BulkUploadModalState extends State<BulkUploadModal> {
                 border: const OutlineInputBorder(),
               ),
               value: _selectedBankId,
-              items: const [
+              items: [
                 DropdownMenuItem(
                   value: null,
-                  child: Text('Sin banco'),
+                  child: Text(l10n.noBank),
                 ),
                 // In a real implementation, this would load from banks list
               ],

@@ -79,5 +79,7 @@
   "uploadSuccessful": "Carga exitosa",
   "uploadFailed": "Carga fallida",
   "viewDetails": "Ver detalles",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "noBank": "Sin banco",
+  "completionExample": "Ejemplo: \"La capital de España es @@Madrid@@\""
 }

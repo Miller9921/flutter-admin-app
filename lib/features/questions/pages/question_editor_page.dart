@@ -265,9 +265,9 @@ class _QuestionEditorViewState extends State<_QuestionEditorView> {
           children: [
             Text(l10n.completionFormat),
             const SizedBox(height: 8),
-            const Text(
-              'Ejemplo: "La capital de España es @@Madrid@@"',
-              style: TextStyle(fontStyle: FontStyle.italic),
+            Text(
+              l10n.completionExample,
+              style: const TextStyle(fontStyle: FontStyle.italic),
             ),
           ],
         );

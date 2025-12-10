@@ -79,5 +79,7 @@
   "uploadSuccessful": "Upload successful",
   "uploadFailed": "Upload failed",
   "viewDetails": "View details",
-  "close": "Close"
+  "close": "Close",
+  "noBank": "No bank",
+  "completionExample": "Example: \"The capital of Spain is @@Madrid@@\""
 }

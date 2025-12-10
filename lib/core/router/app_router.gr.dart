@@ -11,6 +11,8 @@ part of 'app_router.dart';
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:flutter/material.dart' as _i1;
+import '../../domain/entities/question.dart' show QuestionType;
+import '../../domain/entities/bulk_upload_result.dart' show BulkUploadResult;
 
 /// generated route for
 /// [QuestionsDashboardPage]
