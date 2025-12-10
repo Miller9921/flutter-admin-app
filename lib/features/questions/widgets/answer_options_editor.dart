@@ -104,9 +104,21 @@ class AnswerOptionsEditor extends StatelessWidget {
                           hintText: '${l10n.addOption} ${index + 1}',
                           border: const OutlineInputBorder(),
                         ),
-                        controller: TextEditingController(text: option.text)
-                          ..selection = TextSelection.fromPosition(
-                            TextPosition(offset: option.text.length),
+                        controller: TextEditingController(
+                          text: option.text == 'true'
+                              ? l10n.true
+                              : option.text == 'false'
+                                  ? l10n.false
+                                  : option.text,
+                        )..selection = TextSelection.fromPosition(
+                            TextPosition(
+                              offset: (option.text == 'true'
+                                      ? l10n.true
+                                      : option.text == 'false'
+                                          ? l10n.false
+                                          : option.text)
+                                  .length,
+                            ),
                           ),
                         onChanged: (text) => _updateOptionText(index, text),
                       ),

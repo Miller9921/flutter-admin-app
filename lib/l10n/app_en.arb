@@ -81,5 +81,6 @@
   "viewDetails": "View details",
   "close": "Close",
   "noBank": "No bank",
-  "completionExample": "Example: \"The capital of Spain is @@Madrid@@\""
+  "completionExample": "Example: \"The capital of Spain is @@Madrid@@\"",
+  "required": "Required"
 }

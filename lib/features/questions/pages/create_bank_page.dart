@@ -123,7 +123,7 @@ class _CreateBankViewState extends State<_CreateBankView> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Required';
+                              return l10n.required;
                             }
                             return null;
                           },
@@ -138,7 +138,7 @@ class _CreateBankViewState extends State<_CreateBankView> {
                           maxLines: 3,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Required';
+                              return l10n.required;
                             }
                             return null;
                           },

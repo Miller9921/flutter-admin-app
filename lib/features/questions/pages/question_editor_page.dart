@@ -167,7 +167,7 @@ class _QuestionEditorViewState extends State<_QuestionEditorView> {
               maxLines: 3,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Required';
+                  return l10n.required;
                 }
                 return null;
               },

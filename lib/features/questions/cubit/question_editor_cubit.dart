@@ -17,14 +17,15 @@ class QuestionEditorCubit extends Cubit<QuestionEditorState> {
       tags: [],
       options: type == QuestionType.trueFalse
           ? [
+              // Note: text values are placeholders; UI should display localized 'true'/'false'
               const AnswerOption(
                 id: '1',
-                text: 'Verdadero',
+                text: 'true',
                 isCorrect: false,
               ),
               const AnswerOption(
                 id: '2',
-                text: 'Falso',
+                text: 'false',
                 isCorrect: false,
               ),
             ]
