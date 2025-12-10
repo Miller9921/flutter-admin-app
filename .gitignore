@@ -45,7 +45,8 @@ app.*.map.json
 
 # Generated files
 *.g.dart
-*.gr.dart
 *.freezed.dart
 *.gen.dart
 .flutter-plugins-dependencies
+# But include the router file for this project
+!lib/core/router/app_router.gr.dart
