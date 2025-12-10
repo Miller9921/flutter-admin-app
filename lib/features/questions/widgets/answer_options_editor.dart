@@ -56,6 +56,13 @@ class AnswerOptionsEditor extends StatelessWidget {
     onOptionsChanged(newOptions);
   }
 
+  String _getLocalizedOptionText(BuildContext context, String text) {
+    final l10n = AppLocalizations.of(context)!;
+    if (text == 'true') return l10n.true;
+    if (text == 'false') return l10n.false;
+    return text;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -105,19 +112,10 @@ class AnswerOptionsEditor extends StatelessWidget {
                           border: const OutlineInputBorder(),
                         ),
                         controller: TextEditingController(
-                          text: option.text == 'true'
-                              ? l10n.true
-                              : option.text == 'false'
-                                  ? l10n.false
-                                  : option.text,
+                          text: _getLocalizedOptionText(context, option.text),
                         )..selection = TextSelection.fromPosition(
                             TextPosition(
-                              offset: (option.text == 'true'
-                                      ? l10n.true
-                                      : option.text == 'false'
-                                          ? l10n.false
-                                          : option.text)
-                                  .length,
+                              offset: _getLocalizedOptionText(context, option.text).length,
                             ),
                           ),
                         onChanged: (text) => _updateOptionText(index, text),

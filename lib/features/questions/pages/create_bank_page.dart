@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../core/di/injection_container.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../domain/entities/question.dart';
 import '../../../domain/entities/question_bank.dart';
 import '../cubit/question_banks_cubit.dart';
 import '../cubit/question_banks_state.dart';
@@ -56,6 +57,36 @@ class _CreateBankViewState extends State<_CreateBankView> {
     _nameController.dispose();
     _descriptionController.dispose();
     super.dispose();
+  }
+
+  String _getQuestionTypeText(QuestionType type) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (type) {
+      case QuestionType.selection:
+        return l10n.questionTypeSelectionChoice;
+      case QuestionType.trueFalse:
+        return l10n.questionTypeTrueFalse;
+      case QuestionType.image:
+        return l10n.questionTypeImage;
+      case QuestionType.matching:
+        return l10n.questionTypeMatching;
+      case QuestionType.completion:
+        return l10n.questionTypeCompletion;
+      case QuestionType.multimedia:
+        return l10n.questionTypeMultimedia;
+    }
+  }
+
+  String _getDifficultyText(Difficulty difficulty) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (difficulty) {
+      case Difficulty.easy:
+        return l10n.easy;
+      case Difficulty.medium:
+        return l10n.medium;
+      case Difficulty.hard:
+        return l10n.hard;
+    }
   }
 
   @override
@@ -204,7 +235,7 @@ class _CreateBankViewState extends State<_CreateBankView> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   subtitle: Text(
-                                    '${question.type.name} - ${question.difficulty.name}',
+                                    '${_getQuestionTypeText(question.type)} - ${_getDifficultyText(question.difficulty)}',
                                   ),
                                 );
                               },
